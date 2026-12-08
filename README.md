@@ -6,10 +6,10 @@ A web application for organizing and managing clothes from the wardrobe by seaso
 
 | Field | Type | Notes |
 | ----------- | ------------ | ------------------------------------ |
-| denumire | text | required, max 100 chars |
-| stare | boolean | toggled from the list, default false (ex: washed / to wash) |
-| sezon | fixed values | Vara, Iarna, Toate sezoanele |
-| categorie | relation | Camasa, Pantaloni, Geaca |
+| titlu | text | required, max 100 chars (the name of the item) |
+| gata | boolean | toggled from the list, default false (ex: washed / to wash) |
+| sezon | fixed values | Winter, Summer, All Seasons |
+| categorie | fixed values | Camasa, Pantaloni, Geaca, Tricou, Altele (shown in the detail page) |
 | user | relation | the owner of the item (from week 11) |
 
 Sample data used across all stages:
@@ -18,10 +18,13 @@ Sample data used across all stages:
 3. Pantaloni sport, active (to wash), Toate sezoanele
 
 ## How to run
+```
 cd frontend
 npm install
-npm run dev
-Then open the address printed in the terminal (http://localhost:5173).
+npm run api   # terminal 1, http://localhost:3001
+npm run dev   # terminal 2, http://localhost:5173
+```
+Then open http://localhost:5173 in the browser.
 
 ## Stage 2: data logic
 Plain JavaScript, no DOM. garderoba.js holds the array and the functions that read and change it. Results are printed in the browser console (F12).
@@ -37,10 +40,23 @@ ItemCard receives a single item through props and displays it
 ## Stage 5: local state and events
 The list lives in React state. Checking and deleting work from the page, and the counters in the header follow automatically. A button in the header switches between light and dark mode.
 
+## Stage 6: data from a mock API
+The list is served by json-server from `db.json`. The app fetches it on load via `useEffect` and handles three distinct states: loading, success, and error.
+
+    npm run api   # terminal 1, http://localhost:3001
+    npm run dev   # terminal 2, http://localhost:5173
+
+## Stage 7: form and validation
+Items can be added from the page. The form is controlled and validated, and every change (add, toggle, delete) goes to the API before it shows up in the list. `tw.json` and the `data-testid` attributes prepare the app for automatic checking.
+
+## Stage 8: routing and detail page
+Three pages behind React Router: the list (`/`), a detail page at `/haine/:id`, and an about page (`/despre`), plus a 404 page. The shared header and navigation live in `Layout`. Component styles moved to CSS Modules; `index.css` keeps only the colour variables and the shared classes.
+
 ## AI usage
 Tool | Used for
 ---|---
-Gemini | Guidance and code structuring for stages 1, 2, 3, and 4
+Gemini | Guidance and code structuring for stages 1, 2, 3, 4, 6 and 7
+Claude | Code and explanations for stage 8 (routing, CSS Modules)
 
 Details per stage: see the `ai-log/` folder.
 
@@ -50,6 +66,10 @@ Details per stage: see the `ai-log/` folder.
 - [x] Stage 3: Vite and React project
 - [x] Stage 4: components rendered from data
 - [x] Stage 5: local state and events
+- [x] Stage 6: data from a mock API
+- [x] Stage 7: form and validation
+- [x] Stage 8: routing and detail page
+- [ ] Stage 9: own backend with Express
 
 ## Tabel de verificare (Stage 1)
 
@@ -112,3 +132,41 @@ Details per stage: see the `ai-log/` folder.
 | S5-R6 | light/dark toggle: state + data-theme on html | [App.jsx / App.css](https://github.com/stefiavramescu/Tehnologii-Web-Garderoba/blob/main/frontend/src/App.jsx) | click the button |
 | S5-R7 | no console warnings; README + AI log | [README.md / ai-log](https://github.com/stefiavramescu/Tehnologii-Web-Garderoba/blob/main/README.md)| F12, Console |
 | S5-R8 | commit "Stage 5" pushed | [commit history](https://github.com/stefiavramescu/Tehnologii-Web-Garderoba/commits/main) | commit history|
+
+## Tabel de verificare (Stage 6)
+
+| ID | Requirement | Where (permalink) | How to check |
+| --- | --- | --- | --- |
+| S6-R1 | npm run api starts, route shows JSON | [package.json / db.json](https://github.com/stefiavramescu/Tehnologii-Web-Garderoba/blob/main/frontend/package.json) | open localhost:3001/tasks |
+| S6-R2 | data no longer in React code | [App.jsx / db.json](https://github.com/stefiavramescu/Tehnologii-Web-Garderoba/blob/main/frontend/src/App.jsx) | read |
+| S6-R3 | loading message while waiting | [App.jsx](https://github.com/stefiavramescu/Tehnologii-Web-Garderoba/blob/main/frontend/src/App.jsx) | use delay 4000 |
+| S6-R4 | error message when API is down | [App.jsx](https://github.com/stefiavramescu/Tehnologii-Web-Garderoba/blob/main/frontend/src/App.jsx) | stop npm run api, refresh |
+| S6-R5 | fetch only in api.js, URL from env | [api.js / .env.example](https://github.com/stefiavramescu/Tehnologii-Web-Garderoba/blob/main/frontend/src/api.js) | search for fetch |
+| S6-R6 | README Stage 6 section + AI log | [README.md / ai-log](https://github.com/stefiavramescu/Tehnologii-Web-Garderoba/blob/main/README.md) | read |
+| S6-R7 | commit "Stage 6" pushed | [commit history](https://github.com/stefiavramescu/Tehnologii-Web-Garderoba/commits/main) | commit history |
+
+## Tabel de verificare (Stage 7)
+
+| ID | Requirement | Where (permalink) | How to check |
+| --- | --- | --- | --- |
+| S7-R1 | controlled form: value + onChange on every field | [ItemForm.jsx](https://github.com/stefiavramescu/Tehnologii-Web-Garderoba/blob/main/frontend/src/components/ItemForm.jsx#L44-L100) | read |
+| S7-R2 | empty title shows an error, nothing is sent | [ItemForm.jsx](https://github.com/stefiavramescu/Tehnologii-Web-Garderoba/blob/main/frontend/src/components/ItemForm.jsx#L15-L21) (valideaza) | submit empty, watch Network |
+| S7-R3 | added item shows in the list and survives refresh | [HainePage.jsx](https://github.com/stefiavramescu/Tehnologii-Web-Garderoba/blob/main/frontend/src/pages/HainePage.jsx#L37-L40) (handleAdd), [api.js](https://github.com/stefiavramescu/Tehnologii-Web-Garderoba/blob/main/frontend/src/api.js#L30-L35) | add, refresh |
+| S7-R4 | toggle and delete survive refresh | [HainePage.jsx](https://github.com/stefiavramescu/Tehnologii-Web-Garderoba/blob/main/frontend/src/pages/HainePage.jsx#L42-L60) | toggle/delete, refresh |
+| S7-R5 | button disabled while sending, form cleared only on success | [ItemForm.jsx](https://github.com/stefiavramescu/Tehnologii-Web-Garderoba/blob/main/frontend/src/components/ItemForm.jsx#L23-L50) | --delay 3000; stop API and submit |
+| S7-R6 | tw.json and the data-testid attributes from table 7.3 | [tw.json](https://github.com/stefiavramescu/Tehnologii-Web-Garderoba/blob/main/tw.json), [ItemCard.jsx](https://github.com/stefiavramescu/Tehnologii-Web-Garderoba/blob/main/frontend/src/components/ItemCard.jsx#L1-L45) | querySelectorAll in the console |
+| S7-R7 | README Stage 7 section + AI log | [README.md](https://github.com/stefiavramescu/Tehnologii-Web-Garderoba/blob/main/README.md), [ai-log/etapa-07.md](https://github.com/stefiavramescu/Tehnologii-Web-Garderoba/blob/main/ai-log/etapa-07.md) | read |
+| S7-R8 | commit "Stage 7" pushed | [commit history](https://github.com/stefiavramescu/Tehnologii-Web-Garderoba/commits/main) | commit history |
+
+## Tabel de verificare (Stage 8)
+
+| ID | Requirement | Where (permalink) | How to check |
+| --- | --- | --- | --- |
+| S8-R1 | header navigation changes page without reload | [App.jsx](https://github.com/stefiavramescu/Tehnologii-Web-Garderoba/blob/main/frontend/src/App.jsx#L11-L18), [Layout.jsx](https://github.com/stefiavramescu/Tehnologii-Web-Garderoba/blob/main/frontend/src/components/Layout.jsx#L26-L53) | click links, watch Network |
+| S8-R2 | click on an item opens its detail page | [ItemCard.jsx](https://github.com/stefiavramescu/Tehnologii-Web-Garderoba/blob/main/frontend/src/components/ItemCard.jsx#L20-L26), [HainaDetaliuPage.jsx](https://github.com/stefiavramescu/Tehnologii-Web-Garderoba/blob/main/frontend/src/pages/HainaDetaliuPage.jsx) | click a title |
+| S8-R3 | refresh on the detail URL works; missing id shows an error | [HainaDetaliuPage.jsx](https://github.com/stefiavramescu/Tehnologii-Web-Garderoba/blob/main/frontend/src/pages/HainaDetaliuPage.jsx#L13-L50) | refresh /haine/1, open /haine/999 |
+| S8-R4 | unknown URL shows the app 404 page | [App.jsx](https://github.com/stefiavramescu/Tehnologii-Web-Garderoba/blob/main/frontend/src/App.jsx#L16) (path="*"), [NotFoundPage.jsx](https://github.com/stefiavramescu/Tehnologii-Web-Garderoba/blob/main/frontend/src/pages/NotFoundPage.jsx) | open /ceva |
+| S8-R5 | each component has its .module.css; index.css only shared styles | [src/components](https://github.com/stefiavramescu/Tehnologii-Web-Garderoba/blob/main/frontend/src/components), [src/pages](https://github.com/stefiavramescu/Tehnologii-Web-Garderoba/blob/main/frontend/src/pages), [index.css](https://github.com/stefiavramescu/Tehnologii-Web-Garderoba/blob/main/frontend/src/index.css) | read |
+| S8-R6 | data-testid attributes from tables 7.3 and 8.2; detail route /<resource>/:id | [Layout.jsx](https://github.com/stefiavramescu/Tehnologii-Web-Garderoba/blob/main/frontend/src/components/Layout.jsx), [ItemCard.jsx](https://github.com/stefiavramescu/Tehnologii-Web-Garderoba/blob/main/frontend/src/components/ItemCard.jsx), [HainaDetaliuPage.jsx](https://github.com/stefiavramescu/Tehnologii-Web-Garderoba/blob/main/frontend/src/pages/HainaDetaliuPage.jsx), [NotFoundPage.jsx](https://github.com/stefiavramescu/Tehnologii-Web-Garderoba/blob/main/frontend/src/pages/NotFoundPage.jsx) | querySelector in the console |
+| S8-R7 | README Stage 8 section + AI log | [README.md](https://github.com/stefiavramescu/Tehnologii-Web-Garderoba/blob/main/README.md), [ai-log/etapa-08.md](https://github.com/stefiavramescu/Tehnologii-Web-Garderoba/blob/main/ai-log/etapa-08.md) | read |
+| S8-R8 | commit "Stage 8" pushed | [commit history](https://github.com/stefiavramescu/Tehnologii-Web-Garderoba/commits/main) | commit history |
