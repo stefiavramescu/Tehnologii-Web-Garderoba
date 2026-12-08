@@ -19,10 +19,8 @@ Sample data used across all stages:
 
 ## How to run
 ```
-cd frontend
-npm install
-npm run api   # terminal 1, http://localhost:3001
-npm run dev   # terminal 2, http://localhost:5173
+cd backend && npm install && npm run dev    # terminal 1, http://localhost:3001
+cd frontend && npm install && npm run dev   # terminal 2, http://localhost:5173
 ```
 Then open http://localhost:5173 in the browser.
 
@@ -52,11 +50,22 @@ Items can be added from the page. The form is controlled and validated, and ever
 ## Stage 8: routing and detail page
 Three pages behind React Router: the list (`/`), a detail page at `/haine/:id`, and an about page (`/despre`), plus a 404 page. The shared header and navigation live in `Layout`. Component styles moved to CSS Modules; `index.css` keeps only the colour variables and the shared classes.
 
+## Stage 9: own backend
+json-server is gone. The API is an Express server in `backend/`, with REST routes for `/haine`, server side validation and CORS. Data is still kept in memory and resets on restart.
+
+Test the routes with curl (from Git Bash, WSL or Linux/macOS):
+
+    curl -s -w ' -> %{http_code}\n' http://localhost:3001/haine
+    curl -s -w ' -> %{http_code}\n' -X POST http://localhost:3001/haine -H "Content-Type: application/json" -d '{"titlu":"Din curl","sezon":"Winter"}'
+    curl -s -w ' -> %{http_code}\n' -X POST http://localhost:3001/haine -H "Content-Type: application/json" -d '{"titlu":""}'
+    curl -s -w ' -> %{http_code}\n' http://localhost:3001/haine/999
+    curl -s -w ' -> %{http_code}\n' -X DELETE http://localhost:3001/haine/4
+
 ## AI usage
 Tool | Used for
 ---|---
 Gemini | Guidance and code structuring for stages 1, 2, 3, 4, 6 and 7
-Claude | Code and explanations for stage 8 (routing, CSS Modules)
+Claude | Code and explanations for stages 8 and 9 (routing, CSS Modules, Express backend)
 
 Details per stage: see the `ai-log/` folder.
 
@@ -69,7 +78,8 @@ Details per stage: see the `ai-log/` folder.
 - [x] Stage 6: data from a mock API
 - [x] Stage 7: form and validation
 - [x] Stage 8: routing and detail page
-- [ ] Stage 9: own backend with Express
+- [x] Stage 9: own backend with Express
+- [ ] Stage 10: MariaDB and full CRUD
 
 ## Tabel de verificare (Stage 1)
 
