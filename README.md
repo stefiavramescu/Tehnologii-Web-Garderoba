@@ -180,3 +180,15 @@ Details per stage: see the `ai-log/` folder.
 | S8-R6 | data-testid attributes from tables 7.3 and 8.2; detail route /<resource>/:id | [Layout.jsx](https://github.com/stefiavramescu/Tehnologii-Web-Garderoba/blob/main/frontend/src/components/Layout.jsx), [ItemCard.jsx](https://github.com/stefiavramescu/Tehnologii-Web-Garderoba/blob/main/frontend/src/components/ItemCard.jsx), [HainaDetaliuPage.jsx](https://github.com/stefiavramescu/Tehnologii-Web-Garderoba/blob/main/frontend/src/pages/HainaDetaliuPage.jsx), [NotFoundPage.jsx](https://github.com/stefiavramescu/Tehnologii-Web-Garderoba/blob/main/frontend/src/pages/NotFoundPage.jsx) | querySelector in the console |
 | S8-R7 | README Stage 8 section + AI log | [README.md](https://github.com/stefiavramescu/Tehnologii-Web-Garderoba/blob/main/README.md), [ai-log/etapa-08.md](https://github.com/stefiavramescu/Tehnologii-Web-Garderoba/blob/main/ai-log/etapa-08.md) | read |
 | S8-R8 | commit "Stage 8" pushed | [commit history](https://github.com/stefiavramescu/Tehnologii-Web-Garderoba/commits/main) | commit history |
+
+## Tabel de verificare (Stage 9)
+
+| ID | Requirement | Where (permalink) | How to check |
+| --- | --- | --- | --- |
+| S9-R1 | npm run dev in backend/ starts the API on 3001 | [backend/package.json](https://github.com/stefiavramescu/Tehnologii-Web-Garderoba/blob/main/backend/package.json#L6-L9), [server.js](https://github.com/stefiavramescu/Tehnologii-Web-Garderoba/blob/main/backend/src/server.js) | run it, open /health |
+| S9-R2 | all five routes answer with the right codes | [routes/haine.js](https://github.com/stefiavramescu/Tehnologii-Web-Garderoba/blob/main/backend/src/routes/haine.js#L28-L71) | curl commands from README |
+| S9-R3 | invalid data returns 400 with a clear message | [validation.js](https://github.com/stefiavramescu/Tehnologii-Web-Garderoba/blob/main/backend/src/validation.js#L8-L56) | POST with empty title |
+| S9-R4 | React app works with json-server removed | [frontend/package.json](https://github.com/stefiavramescu/Tehnologii-Web-Garderoba/blob/main/frontend/package.json), [api.js](https://github.com/stefiavramescu/Tehnologii-Web-Garderoba/blob/main/frontend/src/api.js#L13-L17) | stop everything but backend |
+| S9-R5 | no CORS errors in the browser console | [app.js](https://github.com/stefiavramescu/Tehnologii-Web-Garderoba/blob/main/backend/src/app.js#L7-L9) (cors) | open console |
+| S9-R6 | README Stage 9 section + AI log | [README.md](https://github.com/stefiavramescu/Tehnologii-Web-Garderoba/blob/main/README.md), [ai-log/etapa-09.md](https://github.com/stefiavramescu/Tehnologii-Web-Garderoba/blob/main/ai-log/etapa-09.md) | read |
+| S9-R7 | commit "Stage 9" pushed | [commit history](https://github.com/stefiavramescu/Tehnologii-Web-Garderoba/commits/main) | commit history |
