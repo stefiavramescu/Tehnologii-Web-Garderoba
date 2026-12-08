@@ -1,9 +1,53 @@
 {
-  "tasks": [
-    { "id": 1, "denumire": "Palton lung burgundy", "gata": false, "sezon": "Winter" },
-    { "id": 2, "denumire": "Cămașă elegantă de vară", "gata": true, "sezon": "Summer" },
-    { "id": 3, "denumire": "Cămașă din mătase neagră", "gata": false, "sezon": "All Seasons" },
-    { "id": 4, "denumire": "Pantaloni clasici negri", "gata": false, "sezon": "Winter" },
-    { "id": 5, "denumire": "Tricou sport", "gata": true, "sezon": "Summer" }
+  "haine": [
+    {
+      "id": 4,
+      "titlu": "Pantaloni clasici negri",
+      "gata": false,
+      "sezon": "Winter",
+      "categorie": "pantaloni"
+    },
+    {
+      "id": 5,
+      "titlu": "Tricou sport",
+      "gata": true,
+      "sezon": "Summer",
+      "categorie": "tricou"
+    },
+    {
+      "titlu": "haina din blana de leopard",
+      "sezon": "Winter",
+      "categorie": "geaca",
+      "gata": false,
+      "id": 6
+    },
+    {
+      "titlu": "ghete cu puf roz",
+      "sezon": "Winter",
+      "categorie": "altele",
+      "gata": false,
+      "id": 7
+    },
+    {
+      "titlu": "fusta cu imprimeu de capsuni",
+      "sezon": "Summer",
+      "categorie": "pantaloni",
+      "gata": false,
+      "id": 8
+    },
+    {
+      "titlu": "adidasi albi",
+      "sezon": "All Seasons",
+      "categorie": "altele",
+      "gata": false,
+      "id": 9
+    },
+    {
+      "titlu": "tricou alb",
+      "sezon": "All Seasons",
+      "categorie": "tricou",
+      "gata": false,
+      "id": 10
+    }
   ]
 }

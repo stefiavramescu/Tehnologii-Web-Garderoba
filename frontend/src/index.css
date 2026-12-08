@@ -1,0 +1,111 @@
+:root {
+  --bg-wardrobe: #f6f2eb;
+  --bg-elevated: #fffdf9;
+  --bg-subtle: #ede6da;
+  --ink-primary: #1f1b18;
+  --ink-secondary: #5c534a;
+  --border-soft: rgba(31, 27, 24, 0.12);
+  --accent-terracotta: #b85d43;
+  --accent-terracotta-hover: #9a4830;
+  --accent-sage: #4f6f52;
+  --accent-navy: #2d4356;
+  --accent-gold: #c49a45;
+  --danger: #c0392b;
+  --shadow-card: 0 10px 28px -10px rgba(31, 27, 24, 0.14);
+  --shadow-hover: 0 20px 38px -12px rgba(31, 27, 24, 0.24);
+  --radius-lg: 18px;
+  --radius-md: 12px;
+  --radius-pill: 999px;
+  --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+[data-theme="dark"] {
+  --bg-wardrobe: #141210;
+  --bg-elevated: #1e1b18;
+  --bg-subtle: #292420;
+  --ink-primary: #f5efe6;
+  --ink-secondary: #b8aea2;
+  --border-soft: rgba(245, 239, 230, 0.12);
+  --accent-terracotta: #d97757;
+  --accent-terracotta-hover: #e58a6c;
+  --accent-sage: #769c79;
+  --accent-navy: #6b93b8;
+  --accent-gold: #dfb65d;
+  --danger: #ef5350;
+  --shadow-card: 0 12px 30px -10px rgba(0, 0, 0, 0.55);
+  --shadow-hover: 0 22px 42px -12px rgba(0, 0, 0, 0.75);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  background-color: var(--bg-wardrobe);
+  background-image:
+    radial-gradient(circle at 12% 8%, rgba(184, 93, 67, 0.08), transparent 36%),
+    radial-gradient(circle at 88% 18%, rgba(79, 111, 82, 0.08), transparent 40%);
+  color: var(--ink-primary);
+  font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+  transition: background-color 0.35s var(--ease-spring), color 0.35s var(--ease-spring);
+  -webkit-font-smoothing: antialiased;
+}
+
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes sheenSweep {
+  0% {
+    transform: translateX(-130%) skewX(-18deg);
+  }
+  60%,
+  100% {
+    transform: translateX(240%) skewX(-18deg);
+  }
+}
+
+@keyframes hangerSwing {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  25% {
+    transform: rotate(-4deg);
+  }
+  75% {
+    transform: rotate(4deg);
+  }
+}
+
+@keyframes popIn {
+  0% {
+    transform: scale(0.85);
+    opacity: 0;
+  }
+  70% {
+    transform: scale(1.06);
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent-terracotta);
+  outline-offset: 3px;
+}

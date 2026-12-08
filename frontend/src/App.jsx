@@ -1,88 +1,124 @@
-import { useEffect, useState } from "react";
-import ItemList from "./components/ItemList.jsx";
-import { fetchTasks } from "./api.js";
+import { useEffect, useMemo, useState } from "react";
+import { Route, Routes } from "react-router-dom";
+import Layout from "./components/Layout.jsx";
+import HainePage from "./pages/HainePage.jsx";
+import HainaDetaliuPage from "./pages/HainaDetaliuPage.jsx";
+import DesprePage from "./pages/DesprePage.jsx";
+import NotFoundPage from "./pages/NotFoundPage.jsx";
+import { createHaina, deleteHaina, fetchHaine, updateHaina } from "./api.js";
 
 export default function App() {
-    const [articole, setArticole] = useState([]);
-    const [loading, setLoading] = useState(true);
-    const [error, setError] = useState(null);
-    const [tema, setTema] = useState("light");
+  const [articole, setArticole] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
+  const [tema, setTema] = useState(() => {
+    const saved = document.documentElement.dataset.theme;
+    return saved === "dark" ? "dark" : "light";
+  });
 
-    // Preluare date la montarea componentei
-    useEffect(() => {
-        let ignore = false;
-        async function load() {
-            try {
-                const data = await fetchTasks();
-                if (!ignore) setArticole(data);
-            } catch (err) {
-                if (!ignore) setError(err.message);
-            } finally {
-                if (!ignore) setLoading(false);
-            }
+  useEffect(() => {
+    document.documentElement.dataset.theme = tema;
+  }, [tema]);
+
+  useEffect(() => {
+    let ignore = false;
+    async function load() {
+      setLoading(true);
+      setError(null);
+      try {
+        const data = await fetchHaine();
+        if (!ignore) {
+          setArticole(Array.isArray(data) ? data : []);
         }
-        load();
-        return () => {
-            ignore = true;
-        };
-    }, []);
-
-    function handleToggle(id) {
-        setArticole((prev) =>
-            prev.map((t) => (t.id === id ? { ...t, gata: !t.gata } : t))
-        );
+      } catch (err) {
+        if (!ignore) {
+          setError(err.message || "Nu s-au putut încărca articolele.");
+        }
+      } finally {
+        if (!ignore) {
+          setLoading(false);
+        }
+      }
     }
+    load();
+    return () => {
+      ignore = true;
+    };
+  }, []);
 
-    function handleDelete(id) {
-        setArticole((prev) => prev.filter((t) => t.id !== id));
+  async function handleAdd(nouArticol) {
+    const creat = await createHaina(nouArticol);
+    setArticole((prev) => [...prev, creat]);
+  }
+
+  async function handleToggle(id) {
+    const item = articole.find((t) => t.id === id);
+    if (!item) return;
+    try {
+      const curent = Boolean(item.gata ?? item.stare);
+      const actualizat = await updateHaina(id, { gata: !curent });
+      setArticole((prev) => prev.map((t) => (t.id === id ? actualizat : t)));
+    } catch (err) {
+      setError(err.message);
     }
+  }
 
-    function handleTema() {
-        const nouaTema = tema === "dark" ? "light" : "dark";
-        setTema(nouaTema);
-        document.documentElement.dataset.theme = nouaTema;
+  async function handleDelete(id) {
+    try {
+      await deleteHaina(id);
+      setArticole((prev) => prev.filter((t) => t.id !== id));
+    } catch (err) {
+      setError(err.message);
     }
+  }
 
-    const active = articole.filter((t) => !t.gata).length;
+  function handleToggleTema() {
+    setTema((prev) => {
+      const next = prev === "dark" ? "light" : "dark";
+      document.documentElement.dataset.theme = next;
+      return next;
+    });
+  }
 
-    return (
-        <div className="app-wrapper">
-            <header className="fashion-hero-header">
-                <button className="theme-floating-btn" onClick={handleTema}>
-                    {tema === "dark" ? "☀️ Light Mode" : "🌙 Dark Mode"}
-                </button>
-                <div className="hero-content">
-                    <h1>Wardrobe Manager</h1>
-                    <p>Digital Closet Collection</p>
-                    <div className="hero-counter-pill">
-                        📦 Total items: <strong>{articole.length}</strong> &nbsp;|&nbsp; ⏳ Active (to wash): <strong>{active}</strong>
-                    </div>
-                </div>
-            </header>
+  const activeCount = useMemo(
+    () => articole.filter((t) => !(t.gata ?? t.stare)).length,
+    [articole]
+  );
 
-            <main className="fashion-main-container">
-                <h2 className="section-title">
-                    <span>Your Closet Collection</span>
-                </h2>
-
-                {loading && <p className="info">Se încarcă...</p>}
-
-                {error && (
-                    <p className="error">
-                        Nu am putut încărca datele: {error}. Rulează <code>npm run api</code>?
-                    </p>
-                )}
-
-                {!loading && !error && (
-                    <section>
-                        <ItemList
-                            articole={articole}
-                            onToggle={handleToggle}
-                            onDelete={handleDelete}
-                        />
-                    </section>
-                )}
-            </main>
-        </div>
-    );
+  return (
+    <Layout
+      tema={tema}
+      onToggleTema={handleToggleTema}
+      totalCount={articole.length}
+      activeCount={activeCount}
+    >
+      <Routes>
+        <Route
+          path="/"
+          element={
+            <HainePage
+              articole={articole}
+              loading={loading}
+              error={error}
+              onAdd={handleAdd}
+              onToggle={handleToggle}
+              onDelete={handleDelete}
+            />
+          }
+        />
+        <Route
+          path="/haine/:id"
+          element={
+            <HainaDetaliuPage
+              articole={articole}
+              onToggle={handleToggle}
+              onDelete={handleDelete}
+            />
+          }
+        />
+        <Route path="/despre" element={<DesprePage />} />
+        <Route path="*" element={<NotFoundPage />} />
+      </Routes>
+    </Layout>
+  );
 }

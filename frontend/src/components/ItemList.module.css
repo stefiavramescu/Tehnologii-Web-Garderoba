@@ -1,0 +1,28 @@
+.list {
+  position: relative;
+  list-style: none;
+  margin: 18px 0 0;
+  padding: 20px 0 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+  gap: 24px 20px;
+}
+
+.list::before {
+  content: "";
+  position: absolute;
+  top: 4px;
+  left: 0;
+  right: 0;
+  height: 4px;
+  border-radius: 999px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--border-strong) 12%,
+    var(--accent-terracotta) 50%,
+    var(--border-strong) 88%,
+    transparent
+  );
+  opacity: 0.55;
+}

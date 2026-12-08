@@ -1,0 +1,309 @@
+.wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  animation: fadeSlideUp 0.42s var(--ease-spring);
+}
+
+.editorialBanner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+  padding: 26px 30px;
+  border-radius: var(--radius-lg);
+  background:
+    radial-gradient(circle at 92% 18%, color-mix(in srgb, var(--accent-terracotta) 16%, transparent), transparent 48%),
+    var(--bg-elevated);
+  border: 1px solid var(--border-soft);
+  box-shadow: var(--shadow-card);
+}
+
+.kicker {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--accent-terracotta);
+  margin-bottom: 6px;
+}
+
+.heroTitle {
+  margin: 0 0 6px;
+  font-family: var(--font-editorial);
+  font-size: clamp(1.9rem, 3.2vw, 2.5rem);
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--ink-primary);
+}
+
+.heroSub {
+  margin: 0;
+  color: var(--ink-secondary);
+  font-size: 0.94rem;
+  max-width: 56ch;
+}
+
+.statsCluster {
+  display: inline-flex;
+  align-items: center;
+  gap: 20px;
+  padding: 14px 22px;
+  border-radius: var(--radius-md);
+  background: var(--bg-wardrobe);
+  border: 1px solid var(--border-soft);
+  flex-shrink: 0;
+}
+
+.statBox {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.statNumber {
+  font-family: var(--font-editorial);
+  font-size: 1.9rem;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--ink-primary);
+}
+
+.statLabel {
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--ink-secondary);
+  white-space: nowrap;
+}
+
+.statDivider {
+  width: 1px;
+  height: 34px;
+  background: var(--border-soft);
+}
+
+/* Bara Outfit Studio */
+.outfitStudio {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  padding: 14px 20px;
+  border-radius: var(--radius-md);
+  background: linear-gradient(
+    120deg,
+    color-mix(in srgb, var(--accent-terracotta) 10%, var(--bg-elevated)),
+    color-mix(in srgb, var(--accent-gold) 9%, var(--bg-elevated))
+  );
+  border: 1px solid color-mix(in srgb, var(--accent-terracotta) 22%, transparent);
+  box-shadow: var(--shadow-card);
+}
+
+.outfitLeft {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.outfitBadge {
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.13em;
+  padding: 5px 11px;
+  border-radius: var(--radius-pill);
+  background: var(--ink-primary);
+  color: var(--bg-elevated);
+}
+
+.outfitText {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--ink-secondary);
+}
+
+.outfitSelect {
+  padding: 7px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-elevated);
+  color: var(--ink-primary);
+  font-size: 0.86rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.outfitBtn {
+  border: none;
+  border-radius: 10px;
+  padding: 8px 15px;
+  background: linear-gradient(135deg, var(--accent-terracotta), var(--accent-terracotta-hover));
+  color: #fff;
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 8px 18px -8px rgba(166, 75, 53, 0.65);
+  transition: transform 0.22s var(--ease-spring), box-shadow 0.22s ease;
+}
+
+.outfitBtn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 22px -8px rgba(166, 75, 53, 0.8);
+}
+
+.outfitBtn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.outfitClear {
+  border: 1px solid var(--border-soft);
+  background: var(--bg-elevated);
+  color: var(--ink-secondary);
+  padding: 7px 12px;
+  border-radius: 10px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.outfitClear:hover {
+  color: var(--ink-primary);
+  border-color: var(--accent-terracotta);
+}
+
+.outfitPreview {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.outfitChip {
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 5px 12px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-elevated);
+  border: 1px solid color-mix(in srgb, var(--accent-terracotta) 42%, transparent);
+  color: var(--accent-terracotta);
+  animation: popIn 0.28s var(--ease-spring);
+}
+
+/* Layout pe 2 coloane: Formular în stânga, Șina de etichete în dreapta */
+.workspace {
+  display: grid;
+  grid-template-columns: minmax(280px, 340px) minmax(0, 1fr);
+  gap: 28px;
+  align-items: start;
+}
+
+.sidebar {
+  position: sticky;
+  top: 86px;
+}
+
+.sidebarHead {
+  margin-bottom: 12px;
+}
+
+.sidebarHead h2 {
+  margin: 0;
+  font-family: var(--font-editorial);
+  font-size: 1.65rem;
+  font-weight: 700;
+  color: var(--ink-primary);
+}
+
+.railSection {
+  min-width: 0;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  box-shadow: var(--shadow-card);
+}
+
+.railToolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.railToolbar h2 {
+  margin: 0;
+  font-family: var(--font-editorial);
+  font-size: 1.65rem;
+  font-weight: 700;
+  color: var(--ink-primary);
+}
+
+.filterPills {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.filterPill {
+  border: 1px solid var(--border-soft);
+  background: var(--bg-wardrobe);
+  color: var(--ink-secondary);
+  padding: 7px 14px;
+  border-radius: var(--radius-pill);
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.22s var(--ease-spring);
+}
+
+.filterPill:hover {
+  color: var(--ink-primary);
+  border-color: var(--accent-terracotta);
+  transform: translateY(-1px);
+}
+
+.filterPillActive {
+  background: var(--accent-terracotta);
+  color: #fff;
+  border-color: var(--accent-terracotta);
+  box-shadow: 0 8px 18px -8px rgba(166, 75, 53, 0.55);
+}
+
+.filterPillActive:hover {
+  color: #fff;
+}
+
+.stateMsg {
+  color: var(--ink-secondary);
+  font-style: italic;
+  margin-top: 20px;
+}
+
+.errorBanner {
+  margin-top: 16px;
+  padding: 12px 16px;
+  border-radius: var(--radius-md);
+  background: color-mix(in srgb, var(--danger) 12%, transparent);
+  border: 1px solid color-mix(in srgb, var(--danger) 35%, transparent);
+  color: var(--danger);
+  font-weight: 600;
+}
+
+@media (max-width: 920px) {
+  .workspace {
+    grid-template-columns: 1fr;
+  }
+  .sidebar {
+    position: static;
+  }
+}

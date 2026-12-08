@@ -22,3 +22,6 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# copii de siguranță generate de json-server (tasta s + Enter)
+db-*.json
